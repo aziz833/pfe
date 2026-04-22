@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+motor
+pymongo
+langchain
+langchain-openai
+langchain-groq
+langgraph
+python-jose[cryptography]
+passlib[bcrypt]
+python-multipart
+python-dotenv
+chromadb
+email-validator
+duckduckgo-search
+fpdf2

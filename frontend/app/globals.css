@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --primary: #06B6D4;
+  --primary-dark: #0891B2;
+  --secondary: #6366F1;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --dark: #0F172A;
+  --gray: #64748B;
+  --light: #F8FAFC;
+  
+  --foreground-rgb: 15, 23, 42;
+  --background-rgb: 248, 250, 252;
+}
+
+body {
+  font-family: var(--font-inter), sans-serif;
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-rgb));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  /* Fix ALL input text visibility */
+  input, textarea, select, option {
+    color: #0F172A !important;
+    background-color: #FFFFFF !important;
+    font-size: 14px;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #94A3B8 !important;
+    opacity: 1 !important;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: #06B6D4 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(6,182,212,0.12) !important;
+  }
+
+  .dark input, .dark textarea, .dark select {
+    color: #0F172A !important;
+    background: #FFFFFF !important;
+  }
+}
+
+/* Exception for code editor */
+.code-editor-textarea {
+  color: #E2E8F0 !important;
+  background: #1E293B !important;
+  font-family: 'Courier New', monospace !important;
+}
+
+.code-input {
+  color: #E2E8F0 !important;
+  background: #1E293B !important;
+  font-family: monospace !important;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #E2E8F0;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #06B6D4;
+}
+
+.professional-card {
+  background: white;
+  border: 1px solid #F1F5F9;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.professional-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  transform: translateY(-2px);
+}
+
+.teal-gradient-bg {
+  background: linear-gradient(135deg, #F0FDFA 0%, #E0F2FE 100%);
+}
+
+/* Confetti animation */
+@keyframes confetti-fall {
+  0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* Smooth card animations */
+.tech-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Tab transition */
+.tab-content {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
